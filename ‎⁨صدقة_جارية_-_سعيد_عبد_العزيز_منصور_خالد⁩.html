@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>صدقة جارية | سعيد عبد العزيز منصور خالد</title>
+    <!-- تحميل Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- تحميل خطوط عربية أنيقة من Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                        amiri: ['Amiri', 'serif'],
+                    },
+                    colors: {
+                        emeraldDeep: '#0d3b2e',
+                        emeraldSoft: '#165241',
+                        goldWarm: '#c5a059',
+                        goldLight: '#e6d3a7',
+                        creamBg: '#faf7f2',
+                        creamCard: '#ffffff',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #faf7f2;
+            background-image: radial-gradient(rgba(197, 160, 89, 0.12) 1px, transparent 1px);
+            background-size: 28px 28px;
+        }
+        .font-quran {
+            font-family: 'Amiri', serif;
+        }
+        /* تأثير نبض ناعم عند النقر على السبحة */
+        @keyframes ripple-pop {
+            0% { transform: scale(1); }
+            50% { transform: scale(0.95); }
+            100% { transform: scale(1); }
+        }
+        .tasbih-pop {
+            animation: ripple-pop 0.18s ease-out;
+        }
+        /* تأثير ظهور الرسالة العائمة (Toast) */
+        .toast-enter {
+            animation: fadeInUp 0.3s ease forwards;
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translate(-50%, 16px); }
+            to { opacity: 1; transform: translate(-50%, 0); }
+        }
+        /* إخفاء شريط التمرير في شريط التنقل على الجوال */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="text-stone-800 min-h-screen flex flex-col">
+
+    <!-- الترويسة (Header) -->
+    <header class="bg-gradient-to-b from-emeraldDeep to-emeraldSoft text-creamBg relative overflow-hidden shadow-lg">
+        <!-- زخرفة إسلامية هندسية خفيفة في الخلفية -->
+        <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(circle at 50% 50%, #c5a059 1px, transparent 1px); background-size: 24px 24px;"></div>
+        
+        <div class="max-w-4xl mx-auto px-4 py-12 sm:py-16 text-center relative z-10">
+            <!-- أيقونة هلال/نجمة بسيطة -->
+            <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-white/10 border border-goldWarm/40 mb-5 text-goldLight">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+                </svg>
+            </div>
+            
+            <p class="text-goldLight text-sm sm:text-base font-medium tracking-wide mb-2">
+                صدقة جارية على روح المغفور له بإذن الله
+            </p>
+            <h1 class="font-quran text-3xl sm:text-5xl font-bold text-white leading-relaxed mb-5">
+                سعيد عبد العزيز منصور خالد
+            </h1>
+            
+            <div class="max-w-xl mx-auto border-t border-b border-goldWarm/30 py-3 px-4 my-4">
+                <p class="font-quran text-lg sm:text-2xl text-goldLight/95">
+                    ﴿ رَبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا ﴾
+                </p>
+            </div>
+
+            <!-- زر المشاركة الرئيسي -->
+            <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
+                <button onclick="openShareModal()" class="inline-flex items-center gap-2 bg-goldWarm hover:bg-[#b58f48] text-emeraldDeep font-bold px-6 py-3 rounded-full shadow-md transition duration-200 cursor-pointer">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+                    </svg>
+                    <span>مشاركة الصفحة كصدقة جارية</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- شريط التنقل السريع (Sticky Nav) -->
+    <nav class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-goldWarm/25 shadow-sm">
+        <div class="max-w-4xl mx-auto px-3 py-2.5 flex items-center justify-start sm:justify-center gap-2 overflow-x-auto no-scrollbar">
+            <a href="#tasbih-section" class="shrink-0 px-4 py-1.5 rounded-full text-sm font-semibold text-emeraldDeep bg-creamBg hover:bg-emeraldDeep hover:text-white border border-goldWarm/30 transition">
+                السبحة الإلكترونية
+            </a>
+            <a href="#quran-section" class="shrink-0 px-4 py-1.5 rounded-full text-sm font-semibold text-emeraldDeep bg-creamBg hover:bg-emeraldDeep hover:text-white border border-goldWarm/30 transition">
+                سور وآيات
+            </a>
+            <a href="#hadith-section" class="shrink-0 px-4 py-1.5 rounded-full text-sm font-semibold text-emeraldDeep bg-creamBg hover:bg-emeraldDeep hover:text-white border border-goldWarm/30 transition">
+                أحاديث نبوية
+            </a>
+            <a href="#duaa-section" class="shrink-0 px-4 py-1.5 rounded-full text-sm font-semibold text-emeraldDeep bg-creamBg hover:bg-emeraldDeep hover:text-white border border-goldWarm/30 transition">
+                أدعية
+            </a>
+        </div>
+    </nav>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="flex-grow max-w-4xl w-full mx-auto px-4 py-8 sm:py-12 space-y-10">
+
+        <!-- قسم السبحة الإلكترونية التفاعلية -->
+        <section id="tasbih-section" class="scroll-mt-20 bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-goldWarm/25">
+            <div class="text-center mb-6">
+                <h2 class="text-2xl font-bold text-emeraldDeep mb-1">السبحة الإلكترونية</h2>
+                <p class="text-stone-500 text-sm">اختر الذكر ثم اضغط على الدائرة لتسبيح الله وإهداء الثواب</p>
+            </div>
+
+            <!-- أزرار اختيار الذكر -->
+            <div id="dhikr-buttons" class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-8">
+                <button onclick="selectDhikr(0)" class="dhikr-btn active px-4 py-2 rounded-full text-sm sm:text-base font-semibold border transition cursor-pointer bg-emeraldDeep text-white border-emeraldDeep">
+                    أستغفر الله العظيم
+                </button>
+                <button onclick="selectDhikr(1)" class="dhikr-btn px-4 py-2 rounded-full text-sm sm:text-base font-semibold border transition cursor-pointer bg-creamBg text-emeraldDeep border-goldWarm/40 hover:border-emeraldDeep">
+                    سبحان الله وبحمده
+                </button>
+                <button onclick="selectDhikr(2)" class="dhikr-btn px-4 py-2 rounded-full text-sm sm:text-base font-semibold border transition cursor-pointer bg-creamBg text-emeraldDeep border-goldWarm/40 hover:border-emeraldDeep">
+                    الحمد لله
+                </button>
+                <button onclick="selectDhikr(3)" class="dhikr-btn px-4 py-2 rounded-full text-sm sm:text-base font-semibold border transition cursor-pointer bg-creamBg text-emeraldDeep border-goldWarm/40 hover:border-emeraldDeep">
+                    الله أكبر
+                </button>
+                <button onclick="selectDhikr(4)" class="dhikr-btn px-4 py-2 rounded-full text-sm sm:text-base font-semibold border transition cursor-pointer bg-creamBg text-emeraldDeep border-goldWarm/40 hover:border-emeraldDeep">
+                    لا إله إلا الله
+                </button>
+                <button onclick="selectDhikr(5)" class="dhikr-btn px-4 py-2 rounded-full text-sm sm:text-base font-semibold border transition cursor-pointer bg-creamBg text-emeraldDeep border-goldWarm/40 hover:border-emeraldDeep">
+                    اللهم صلِّ على محمد
+                </button>
+                <button onclick="selectDhikr(6)" class="dhikr-btn px-4 py-2 rounded-full text-sm sm:text-base font-semibold border transition cursor-pointer bg-creamBg text-emeraldDeep border-goldWarm/40 hover:border-emeraldDeep">
+                    لا حول ولا قوة إلا بالله
+                </button>
+            </div>
+
+            <!-- زر السبحة الدائري الكبير -->
+            <div class="flex flex-col items-center justify-center">
+                <p id="current-dhikr-text" class="font-quran text-2xl sm:text-3xl text-emeraldDeep font-bold mb-4 text-center">
+                    أستغفر الله العظيم
+                </p>
+
+                <!-- شريط التقدم (0 / 33) -->
+                <div class="w-full max-w-xs mb-6">
+                    <div class="flex justify-between items-center text-xs sm:text-sm font-semibold text-stone-600 mb-1.5">
+                        <span id="dhikr-progress-label">التقدم: 0 / 33</span>
+                        <span id="dhikr-status-badge" class="text-emeraldSoft">الهدف 33</span>
+                    </div>
+                    <div class="w-full h-3 bg-stone-200 rounded-full overflow-hidden shadow-inner">
+                        <div id="progress-bar-fill" class="h-full bg-gradient-to-l from-emeraldDeep to-goldWarm transition-all duration-300 rounded-full" style="width: 0%;"></div>
+                    </div>
+                </div>
+
+                <button id="tasbih-btn" onclick="incrementTasbih()" class="w-48 h-48 sm:w-56 sm:h-56 rounded-full bg-gradient-to-br from-emeraldDeep to-emeraldSoft text-white shadow-xl border-4 border-goldWarm/60 flex flex-col items-center justify-center cursor-pointer select-none focus:outline-none hover:brightness-110 transition">
+                    <span class="text-xs sm:text-sm text-goldLight mb-1">عددك للذكر الحالي</span>
+                    <div class="flex items-baseline gap-1">
+                        <span id="personal-counter" class="text-5xl sm:text-6xl font-bold tabular-nums">0</span>
+                        <span class="text-xl text-goldLight/90 font-semibold">/ 33</span>
+                    </div>
+                    <span class="text-xs text-white/75 mt-2">اضغط للتسبيح</span>
+                </button>
+
+                <!-- إجمالي التسبيحات الشخصية للزائر -->
+                <p class="mt-5 text-sm text-stone-600 bg-creamBg px-4 py-1.5 rounded-full border border-goldWarm/30">
+                    إجمالي تسبيحاتك اليوم: <span id="session-total-counter" class="font-bold text-emeraldDeep tabular-nums">0</span>
+                </p>
+
+                <!-- رسالة التهنئة عند إتمام الـ 33 -->
+                <div id="completion-banner" class="hidden mt-5 w-full max-w-md bg-emeraldDeep/5 border border-emeraldSoft/30 rounded-2xl p-4 text-center">
+                    <p class="text-emeraldDeep font-bold text-base mb-1">تقبّل الله منك! أتممت 33 مرة</p>
+                    <p class="text-stone-600 text-xs mb-3">جعله الله في ميزان حسناتك وحسنات المرحوم سعيد عبد العزيز منصور خالد</p>
+                    <div class="flex flex-wrap items-center justify-center gap-2">
+                        <button onclick="goToNextDhikr()" class="bg-emeraldDeep hover:bg-emeraldSoft text-white text-sm font-semibold px-4 py-2 rounded-full transition cursor-pointer">
+                            الانتقال للذكر التالي
+                        </button>
+                        <button onclick="resetCurrentDhikr()" class="bg-white hover:bg-stone-100 text-stone-700 border border-stone-300 text-sm font-semibold px-4 py-2 rounded-full transition cursor-pointer">
+                            إعادة الذكر الحالي
+                        </button>
+                    </div>
+                </div>
+
+                <!-- أزرار التحكم بالذكر الحالي -->
+                <div class="mt-5 flex flex-wrap items-center justify-center gap-2">
+                    <button onclick="resetCurrentDhikr()" class="inline-flex items-center gap-1.5 text-sm text-stone-500 hover:text-red-600 transition cursor-pointer px-4 py-2 rounded-full hover:bg-red-50">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                        </svg>
+                        <span>تصفير الذكر الحالي</span>
+                    </button>
+                    <button onclick="goToNextDhikr()" class="inline-flex items-center gap-1.5 text-sm text-emeraldDeep hover:bg-emeraldDeep/10 transition cursor-pointer px-4 py-2 rounded-full">
+                        <span>الذكر التالي</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- قسم سور وآيات قرآنية لرفع أجره -->
+        <section id="quran-section" class="scroll-mt-20 bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-goldWarm/25">
+            <div class="text-center mb-8">
+                <span class="inline-block text-xs font-bold text-goldWarm bg-goldWarm/10 px-3 py-1 rounded-full mb-2">اقرأ وأهدِ الثواب</span>
+                <h2 class="text-2xl font-bold text-emeraldDeep mb-1">سور وآيات قرآنية لرفع أجره</h2>
+                <p class="text-stone-500 text-sm">اضغط على «تمت القراءة» لحفظ ما قرأته في سجل إنجازك اليومي</p>
+                <p class="mt-3 inline-block text-xs sm:text-sm font-semibold text-emeraldDeep bg-creamBg px-4 py-1.5 rounded-full border border-goldWarm/30">
+                    تمت قراءة: <span id="quran-read-count" class="tabular-nums">0</span> / <span id="quran-total-count" class="tabular-nums">5</span>
+                </p>
+            </div>
+
+            <div id="quran-cards-container" class="space-y-5">
+                <!-- يتم توليد البطاقات تلقائياً بواسطة JavaScript -->
+            </div>
+        </section>
+
+        <!-- قسم أحاديث نبوية صحيحة -->
+        <section id="hadith-section" class="scroll-mt-20 bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-goldWarm/25">
+            <div class="text-center mb-8">
+                <span class="inline-block text-xs font-bold text-emeraldSoft bg-emeraldDeep/5 px-3 py-1 rounded-full mb-2">من هدي النبوة</span>
+                <h2 class="text-2xl font-bold text-emeraldDeep mb-1">أحاديث نبوية صحيحة</h2>
+                <p class="text-stone-500 text-sm">في فضل الصدقة الجارية والبر والدعاء للميت</p>
+            </div>
+
+            <div id="hadith-cards-container" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- يتم توليد البطاقات تلقائياً بواسطة JavaScript -->
+            </div>
+        </section>
+
+        <!-- قسم الأدعية القابلة للنسخ -->
+        <section id="duaa-section" class="scroll-mt-20 bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-goldWarm/25">
+            <div class="text-center mb-8">
+                <span class="inline-block text-xs font-bold text-goldWarm bg-goldWarm/10 px-3 py-1 rounded-full mb-2">دعاء بظهر الغيب</span>
+                <h2 class="text-2xl font-bold text-emeraldDeep mb-1">أدعية للمرحوم بإذن الله</h2>
+                <p class="text-stone-500 text-sm">سعيد عبد العزيز منصور خالد — يمكنك نسخ أي دعاء ومشاركته</p>
+            </div>
+
+            <div id="duaa-cards-container" class="space-y-4">
+                <!-- يتم توليد البطاقات تلقائياً بواسطة JavaScript -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- التذييل (Footer) -->
+    <footer class="bg-emeraldDeep text-goldLight/80 py-6 text-center text-sm mt-10">
+        <div class="max-w-4xl mx-auto px-4">
+            <p class="font-quran text-lg text-white mb-1">«إذَا مَاتَ الإِنْسَانُ انْقَطَعَ عَنْهُ عَمَلُهُ إِلَّا مِنْ ثَلَاثَةٍ... أَوْ وَلَدٍ صَالِحٍ يَدْعُو لَهُ»</p>
+            <p class="text-xs opacity-75">صدقة جارية لروح المرحوم سعيد عبد العزيز منصور خالد — لا تنسوه من صالح دعائكم</p>
+        </div>
+    </footer>
+
+    <!-- نافذة خيارات المشاركة (Modal) -->
+    <div id="share-modal" class="fixed inset-0 bg-black/50 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-goldWarm/30 relative">
+            <button onclick="closeShareModal()" class="absolute top-4 left-4 text-stone-400 hover:text-stone-700 cursor-pointer p-1">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+            <h3 class="text-xl font-bold text-emeraldDeep mb-2">مشاركة الصفحة</h3>
+            <p class="text-sm text-stone-500 mb-5">شارك الرابط مع أهلك وأصدقائك ليستغفروا ويدعوا له، ولك مثل أجرهم بإذن الله.</p>
+
+            <div class="space-y-3">
+                <button onclick="shareToWhatsApp()" class="w-full flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold py-3 rounded-xl transition cursor-pointer">
+                    <span>مشاركة عبر واتساب</span>
+                </button>
+                <button onclick="shareToFacebook()" class="w-full flex items-center justify-center gap-2 bg-[#1877F2] hover:bg-[#166fe5] text-white font-bold py-3 rounded-xl transition cursor-pointer">
+                    <span>مشاركة عبر فيسبوك</span>
+                </button>
+                <button onclick="copyPageLink()" class="w-full flex items-center justify-center gap-2 bg-creamBg hover:bg-stone-200 text-emeraldDeep font-bold py-3 rounded-xl border border-goldWarm/40 transition cursor-pointer">
+                    <span>نسخ رابط الصفحة</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- رسالة الإشعار العائمة (Toast) -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-emeraldDeep text-white px-6 py-3 rounded-full shadow-lg text-sm font-semibold hidden z-50 border border-goldWarm/40">
+        تم النسخ بنجاح
+    </div>
+
+    <!-- منطق التطبيق -->
+    <script>
+        // الهدف لكل ذكر
+        const TARGET_COUNT = 33;
+        const STORAGE_KEY = 'sadaqah_said_tasbih_v1';
+
+        // قائمة الأذكار
+        const dhikrList = [
+            "أستغفر الله العظيم",
+            "سبحان الله وبحمده",
+            "الحمد لله",
+            "الله أكبر",
+            "لا إله إلا الله",
+            "اللهم صلِّ على محمد",
+            "لا حول ولا قوة إلا بالله"
+        ];
+
+        let currentDhikrIndex = 0;
+        let state = {
+            counts: new Array(dhikrList.length).fill(0),
+            total: 0
+        };
+
+        // تحميل البيانات المحفوظة من localStorage
+        function loadState() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    if (Array.isArray(parsed.counts) && parsed.counts.length === dhikrList.length) {
+                        state.counts = parsed.counts;
+                    }
+                    if (typeof parsed.total === 'number') {
+                        state.total = parsed.total;
+                    }
+                }
+            } catch (e) {
+                // تجاهل أي خطأ في localStorage
+            }
+        }
+
+        // حفظ البيانات في localStorage
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            } catch (e) {
+                // تجاهل أي خطأ في localStorage
+            }
+        }
+
+        // تحديث واجهة المستخدم للذكر الحالي
+        function updateUI() {
+            const count = state.counts[currentDhikrIndex] || 0;
+            const cappedCount = Math.min(count, TARGET_COUNT);
+            const percentage = Math.min((count / TARGET_COUNT) * 100, 100);
+
+            document.getElementById('current-dhikr-text').textContent = dhikrList[currentDhikrIndex];
+            document.getElementById('personal-counter').textContent = count.toLocaleString('ar-EG');
+            document.getElementById('dhikr-progress-label').textContent = `التقدم: ${cappedCount.toLocaleString('ar-EG')} / ${TARGET_COUNT.toLocaleString('ar-EG')}`;
+            document.getElementById('progress-bar-fill').style.width = `${percentage}%`;
+            document.getElementById('session-total-counter').textContent = state.total.toLocaleString('ar-EG');
+
+            const statusBadge = document.getElementById('dhikr-status-badge');
+            const banner = document.getElementById('completion-banner');
+
+            if (count >= TARGET_COUNT) {
+                statusBadge.textContent = 'اكتمل ✓';
+                statusBadge.className = 'text-emeraldDeep font-bold';
+                banner.classList.remove('hidden');
+            } else {
+                statusBadge.textContent = 'الهدف 33';
+                statusBadge.className = 'text-emeraldSoft';
+                banner.classList.add('hidden');
+            }
+
+            // تحديث حالة أزرار الأذكار
+            const buttons = document.querySelectorAll('.dhikr-btn');
+            buttons.forEach((btn, i) => {
+                const isDone = (state.counts[i] || 0) >= TARGET_COUNT;
+                const label = dhikrList[i] + (isDone ? ' ✓' : '');
+                btn.textContent = label;
+                if (i === currentDhikrIndex) {
+                    btn.className = "dhikr-btn active px-4 py-2 rounded-full text-sm sm:text-base font-semibold border transition cursor-pointer bg-emeraldDeep text-white border-emeraldDeep";
+                } else if (isDone) {
+                    btn.className = "dhikr-btn px-4 py-2 rounded-full text-sm sm:text-base font-semibold border transition cursor-pointer bg-emeraldDeep/10 text-emeraldDeep border-emeraldSoft/40 hover:border-emeraldDeep";
+                } else {
+                    btn.className = "dhikr-btn px-4 py-2 rounded-full text-sm sm:text-base font-semibold border transition cursor-pointer bg-creamBg text-emeraldDeep border-goldWarm/40 hover:border-emeraldDeep";
+                }
+            });
+        }
+
+        // دالة إظهار إشعار لطيف بدلاً من alert
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.remove('hidden');
+            toast.classList.add('toast-enter');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('toast-enter');
+            }, 2200);
+        }
+
+        // دالة اختيار الذكر
+        function selectDhikr(index) {
+            currentDhikrIndex = index;
+            updateUI();
+        }
+
+        // الانتقال للذكر التالي
+        function goToNextDhikr() {
+            currentDhikrIndex = (currentDhikrIndex + 1) % dhikrList.length;
+            updateUI();
+        }
+
+        // زيادة العداد الشخصي للذكر الحالي
+        function incrementTasbih() {
+            state.counts[currentDhikrIndex] = (state.counts[currentDhikrIndex] || 0) + 1;
+            state.total++;
+            saveState();
+            updateUI();
+
+            // تأثير الحركة البصري
+            const btn = document.getElementById('tasbih-btn');
+            btn.classList.remove('tasbih-pop');
+            void btn.offsetWidth; // إعادة تفعيل الأنيميشن
+            btn.classList.add('tasbih-pop');
+
+            if (state.counts[currentDhikrIndex] === TARGET_COUNT) {
+                showToast('تقبّل الله! أتممت 33 مرة من هذا الذكر');
+            }
+        }
+
+        // تصفير العداد للذكر الحالي فقط
+        function resetCurrentDhikr() {
+            state.counts[currentDhikrIndex] = 0;
+            saveState();
+            updateUI();
+            showToast('تم تصفير عداد الذكر الحالي');
+        }
+
+        // تهيئة الصفحة عند التحميل
+        loadState();
+        updateUI();
+
+        // ====== قسم سور وآيات قرآنية ======
+        const QURAN_STORAGE_KEY = 'sadaqah_said_quran_read_v1';
+        const quranList = [
+            {
+                id: 'fatiha',
+                title: 'سورة الفاتحة',
+                note: 'أم الكتاب والشفاء والرحمة',
+                text: 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ (1) الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ (2) الرَّحْمَٰنِ الرَّحِيمِ (3) مَالِكِ يَوْمِ الدِّينِ (4) إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ (5) اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ (6) صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ (7)'
+            },
+            {
+                id: 'ikhlas',
+                title: 'سورة الإخلاص',
+                note: 'تذكير: قراءتها 3 مرات تعدل أجر ختمة قرآن كاملة في الفضل',
+                text: 'قُلْ هُوَ اللَّهُ أَحَدٌ (1) اللَّهُ الصَّمَدُ (2) لَمْ يَلِدْ وَلَمْ يُولَدْ (3) وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ (4)'
+            },
+            {
+                id: 'kursi',
+                title: 'آية الكرسي',
+                note: 'أعظم آية في كتاب الله',
+                text: 'اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَن ذَا الَّذِي يَشْفَعُ عِندَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ'
+            },
+            {
+                id: 'falaq',
+                title: 'سورة الفلق',
+                note: 'من المعوذات',
+                text: 'قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ (1) مِن شَرِّ مَا خَلَقَ (2) وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ (3) وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ (4) وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ (5)'
+            },
+            {
+                id: 'nas',
+                title: 'سورة الناس',
+                note: 'من المعوذات',
+                text: 'قُلْ أَعُوذُ بِرَبِّ النَّاسِ (1) مَلِكِ النَّاسِ (2) إِلَٰهِ النَّاسِ (3) مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ (4) الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ (5) مِنَ الْجِنَّةِ وَالنَّاسِ (6)'
+            }
+        ];
+
+        let readQuranIds = [];
+        function loadQuranProgress() {
+            try {
+                const saved = localStorage.getItem(QURAN_STORAGE_KEY);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    if (Array.isArray(parsed)) readQuranIds = parsed;
+                }
+            } catch (e) {}
+        }
+
+        function saveQuranProgress() {
+            try {
+                localStorage.setItem(QURAN_STORAGE_KEY, JSON.stringify(readQuranIds));
+            } catch (e) {}
+        }
+
+        function toggleQuranRead(id) {
+            if (readQuranIds.includes(id)) {
+                readQuranIds = readQuranIds.filter(item => item !== id);
+            } else {
+                readQuranIds.push(id);
+                showToast('تقبّل الله قراءتك وجعلها نوراً في قبره');
+            }
+            saveQuranProgress();
+            renderQuranCards();
+        }
+
+        function renderQuranCards() {
+            const container = document.getElementById('quran-cards-container');
+            if (!container) return;
+            document.getElementById('quran-read-count').textContent = readQuranIds.length.toLocaleString('ar-EG');
+            document.getElementById('quran-total-count').textContent = quranList.length.toLocaleString('ar-EG');
+
+            container.innerHTML = quranList.map((item, idx) => {
+                const isRead = readQuranIds.includes(item.id);
+                return `
+                    <article class="rounded-2xl p-5 sm:p-6 border transition ${isRead ? 'bg-emeraldDeep/5 border-emeraldSoft/40' : 'bg-creamBg/70 border-goldWarm/25'}">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <div>
+                                <h3 class="text-lg font-bold text-emeraldDeep flex items-center gap-2">
+                                    <span>${item.title}</span>
+                                    ${isRead ? '<span class="text-xs bg-emeraldDeep text-white px-2.5 py-0.5 rounded-full font-normal">تمت القراءة ✓</span>' : ''}
+                                </h3>
+                                <p class="text-xs text-stone-500 mt-0.5">${item.note}</p>
+                            </div>
+                        </div>
+                        <p class="font-quran text-xl sm:text-2xl leading-[2.2] text-stone-800 text-center bg-white rounded-xl p-4 sm:p-5 border border-goldWarm/20 mb-4">
+                            ${item.text}
+                        </p>
+                        <div class="flex flex-wrap items-center justify-end gap-2">
+                            <button onclick="copyQuranByIndex(${idx})" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold px-4 py-2 rounded-full border border-goldWarm/40 bg-white text-emeraldDeep hover:bg-creamBg transition cursor-pointer">
+                                <span>نسخ الآيات</span>
+                            </button>
+                            <button onclick="toggleQuranRead('${item.id}')" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold px-4 py-2 rounded-full transition cursor-pointer ${isRead ? 'bg-white text-emeraldDeep border border-emeraldSoft/40 hover:bg-stone-100' : 'bg-emeraldDeep text-white hover:bg-emeraldSoft'}">
+                                <span>${isRead ? 'إلغاء العلامة ✓' : 'تمت القراءة'}</span>
+                            </button>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        function copyQuranByIndex(idx) {
+            const item = quranList[idx];
+            if (!item) return;
+            copyText(null, `${item.title}\n${item.text}`, 'تم نسخ الآيات بنجاح');
+        }
+
+        // ====== قسم الأحاديث النبوية الصحيحة ======
+        const hadithList = [
+            {
+                text: 'قال رسول الله ﷺ: «إِذَا مَاتَ الإِنْسَانُ انْقَطَعَ عنْه عَمَلُهُ إلَّا مِن ثَلَاثَةٍ: إلَّا مِن صَدَقَةٍ جَارِيَةٍ، أوْ عِلْمٍ يُنْتَفَعُ به، أوْ وَلَدٍ صَالِحٍ يَدْعُو له».',
+                source: 'رواه مسلم'
+            },
+            {
+                text: 'قال رسول الله ﷺ: «كَلِمَتَانِ خَفِيفَتَانِ عَلَى اللِّسَانِ، ثَقِيلَتَانِ فِي المِيزَانِ، حَبِيبَتَانِ إِلَى الرَّحْمَنِ: سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ العَظِيمِ».',
+                source: 'متفق عليه'
+            },
+            {
+                text: 'قال رسول الله ﷺ: «مَنِ اسْتَغْفَرَ لِلْمُؤْمِنِينَ وَالْمُؤْمِنَاتِ كَتَبَ اللَّهُ لَهُ بِكُلِّ مُؤْمِنٍ وَمُؤْمِنَةٍ حَسَنَةً».',
+                source: 'رواه الطبراني وحسنه الألباني'
+            },
+            {
+                text: 'قال رسول الله ﷺ: «مَا مِنْ مُسْلِمٍ يَمُوتُ فَيَقُومُ عَلَى جَنَازَتِهِ أَرْبَعُونَ رَجُلًا لَا يُشْرِكُونَ بِاللَّهِ شَيْئًا إِلَّا شَفَّعَهُمُ اللَّهُ فِيهِ».',
+                source: 'رواه مسلم — تذكير بأن الدعاء الصادق من الناس شفاعة بإذن الله'
+            }
+        ];
+
+        function renderHadithCards() {
+            const container = document.getElementById('hadith-cards-container');
+            if (!container) return;
+            container.innerHTML = hadithList.map((item, idx) => `
+                <article class="flex flex-col justify-between bg-creamBg/70 rounded-2xl p-5 border border-goldWarm/25">
+                    <p class="font-quran text-lg sm:text-xl leading-loose text-stone-800 mb-4">${item.text}</p>
+                    <div class="flex items-center justify-between gap-2 pt-3 border-t border-goldWarm/20">
+                        <span class="text-xs font-semibold text-emeraldSoft">${item.source}</span>
+                        <button onclick="copyHadithByIndex(${idx})" class="text-xs font-semibold px-3.5 py-1.5 rounded-full bg-white text-emeraldDeep border border-goldWarm/40 hover:bg-emeraldDeep hover:text-white transition cursor-pointer">
+                            نسخ الحديث
+                        </button>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        function copyHadithByIndex(idx) {
+            const item = hadithList[idx];
+            if (!item) return;
+            copyText(null, `${item.text} (${item.source})`, 'تم نسخ الحديث بنجاح');
+        }
+
+        // ====== قسم الأدعية القابلة للنسخ ======
+        const duaaList = [
+            'اللهم اغفر لسعيد عبد العزيز منصور خالد وارحمه، وعافه واعفُ عنه، وأكرم نزله، ووسّع مدخله، واغسله بالماء والثلج والبرد، ونقِّه من الخطايا كما يُنقّى الثوب الأبيض من الدنس.',
+            'اللهم اجعل قبره روضةً من رياض الجنة ولا تجعله حفرةً من حفر النار، وآنس وحشته، وارحم غربته، ونوّر قبره بنورك يا أرحم الراحمين.',
+            'اللهم أبدله داراً خيراً من داره، وأهلاً خيراً من أهله، وتقبّل منه صالح أعماله، واجعل الفردوس الأعلى مستقرّه بلا حساب ولا سابقة عذاب.',
+            'اللهم اجعل هذا الذكر وهذه القراءة وهذا الدعاء في ميزان حسناته، وارفعه بها درجات في جنات النعيم، واجمعنا به في مستقر رحمتك.'
+        ];
+
+        function renderDuaaCards() {
+            const container = document.getElementById('duaa-cards-container');
+            if (!container) return;
+            container.innerHTML = duaaList.map((text, idx) => `
+                <article class="bg-creamBg/70 rounded-2xl p-5 border border-goldWarm/25 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <p class="font-quran text-lg sm:text-xl leading-relaxed text-stone-800">${text}</p>
+                    <button onclick="copyDuaaByIndex(${idx})" class="shrink-0 self-end sm:self-center text-xs sm:text-sm font-semibold px-4 py-2 rounded-full bg-white text-emeraldDeep border border-goldWarm/40 hover:bg-emeraldDeep hover:text-white transition cursor-pointer">
+                        نسخ الدعاء
+                    </button>
+                </article>
+            `).join('');
+        }
+
+        function copyDuaaByIndex(idx) {
+            const text = duaaList[idx];
+            if (!text) return;
+            copyText(null, text, 'تم نسخ الدعاء بنجاح');
+        }
+
+        loadQuranProgress();
+        renderQuranCards();
+        renderHadithCards();
+        renderDuaaCards();
+
+        // دالة نسخ النصوص الآمنة
+        function copyText(btnElement, textToCopy, successMessage = 'تم النسخ بنجاح') {
+            const textarea = document.createElement('textarea');
+            textarea.value = textToCopy;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast(successMessage);
+            } catch (err) {
+                showToast('تعذّر النسخ، يرجى النسخ يدوياً');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        // فتح وإغلاق نافذة المشاركة
+        function openShareModal() {
+            const modal = document.getElementById('share-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeShareModal() {
+            const modal = document.getElementById('share-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function shareToWhatsApp() {
+            const text = encodeURIComponent("صدقة جارية على روح المغفور له بإذن الله: سعيد عبد العزيز منصور خالد. شارك بالاستغفار والدعاء له عبر هذه الصفحة:\n" + window.location.href);
+            window.open(`https://wa.me/?text=${text}`, '_blank');
+        }
+
+        function shareToFacebook() {
+            const url = encodeURIComponent(window.location.href);
+            window.open(`https://www.facebook.com/sharer/sharer.php?u=${url}`, '_blank');
+        }
+
+        function copyPageLink() {
+            copyText(null, window.location.href);
+            closeShareModal();
+        }
+    </script>
+</body>
+</html>
