@@ -1,2 +1,1 @@
-# sadaqa-saeed-khaled
-صدقه جارية علي روح أبي 
+# sadaqa-saeed-khal
